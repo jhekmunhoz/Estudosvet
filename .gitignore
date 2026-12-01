@@ -1,0 +1,20 @@
+# Dados pessoais, credenciais e copias de seguranca
+data/
+backups/
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+*.log
+
+# Ambiente local e arquivos gerados
+.dependencies/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+staticfiles/
+.DS_Store
+Thumbs.db
