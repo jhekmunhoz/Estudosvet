@@ -19,9 +19,8 @@ from .services import EditConflict, save_entry
 
 
 def health(request):
-    from django.db import connection
-    with connection.cursor() as cursor:
-        cursor.execute('SELECT 1')
+    # Sondagens da hospedagem não devem manter o banco serverless ativo.
+    # As migrações verificam a conexão antes de iniciar o servidor.
     return JsonResponse({'status': 'ok'})
 
 

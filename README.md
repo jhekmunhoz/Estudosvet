@@ -15,13 +15,17 @@ Clínica Virtual, diferenciais automatizados, interpretação de exames, calcula
 ## Publicar e acessar pelo celular
 
 1. Conecte o Render à sua conta do GitHub e selecione o repositório `jhekmunhoz/Estudosvet` como um Blueprint. A configuração está em `render.yaml`.
-2. Escolha um banco PostgreSQL persistente e informe sua conexão em `DATABASE_URL`. Para conexão externa, utilize TLS conforme o provedor, por exemplo com `sslmode=require`. Verifique custo, retenção e backups antes de contratar o serviço.
+2. Crie o banco PostgreSQL no plano **Free do Neon** e informe a conexão fornecida pelo Neon em `DATABASE_URL`. Preserve os parâmetros de TLS da conexão, incluindo `sslmode=require`. A combinação escolhida para este projeto é Render Free e Neon Free.
 3. Preencha `INITIAL_USERNAME` com seu nome de acesso e `INITIAL_PASSWORD` com uma senha exclusiva de pelo menos 12 caracteres. O Render gera `SECRET_KEY`. Esses valores pertencem ao painel de ambiente da hospedagem.
 4. Inicie a implantação. O processo cria as tabelas, a primeira conta e os rascunhos. Uma conta já criada é preservada nos próximos reinícios.
 5. Abra o endereço HTTPS fornecido pelo Render no computador, celular ou tablet e entre com a mesma conta.
 6. Após o primeiro acesso, retire `INITIAL_PASSWORD` das variáveis do serviço. A conta permanece salva no banco. Troque a senha pela interface quando necessário.
 
-O arquivo de configuração seleciona o serviço web gratuito e solicita um banco existente. Nenhum recurso foi contratado pela criação deste arquivo. O serviço gratuito pode demorar para abrir após inatividade. O banco gratuito do Render expira em 30 dias e deve ser tratado como temporário. A persistência definitiva depende do banco selecionado. [Limitações do Render gratuito](https://render.com/docs/free)
+O projeto tem orçamento de hospedagem de R$ 0. Use somente planos gratuitos e mantenha a conta sem cobranças por excedentes, respeitando as cotas dos provedores. Ao atingir uma cota, ajuste o uso ou aguarde sua renovação. Qualquer plano pago depende de nova autorização expressa.
+
+O Neon Free atualmente oferece 1 GB por projeto, 100 CU-horas mensais e uso sem prazo fixo de expiração, sem exigir cartão. O banco pode suspender o processamento enquanto está ocioso. As sondagens de saúde do site verificam o processo web sem consultar o banco, permitindo essa suspensão. As migrações verificam a conexão antes de iniciar o servidor. [Plano gratuito do Neon](https://neon.com/pricing)
+
+O Render Free pode demorar cerca de um minuto para abrir após 15 minutos de inatividade. Os limites de tráfego e de execução também se aplicam. Para manter orçamento zero, verifique a configuração de cobrança da conta, pois o Render documenta cobranças por determinados excedentes quando há um meio de pagamento cadastrado. [Limitações do Render gratuito](https://render.com/docs/free)
 
 O processo segue a integração documentada para Django, arquivos estáticos e PostgreSQL. Domínios próprios devem ser acrescentados a `ALLOWED_HOSTS`, separados por vírgulas e sem protocolo. [Publicação de Django no Render](https://render.com/docs/deploy-django)
 

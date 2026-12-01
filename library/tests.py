@@ -45,6 +45,13 @@ class PersonalLibraryTests(TestCase):
         self.assertNotContains(self.client.get('/biblioteca/'), 'Ficha de teste')
         self.assertEqual(self.client.get('/backup/baixar/').json()['entries'], [])
 
+    def test_health_probe_does_not_wake_database(self):
+        anonymous = Client()
+        with self.assertNumQueries(0):
+            response = anonymous.get('/saude/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'status': 'ok'})
+
     def test_all_normal_pages_render(self):
         for path in ['/', '/biblioteca/', '/backup/', '/senha/', f'/ficha/{self.entry.pk}/',
                      f'/ficha/{self.entry.pk}/editar/', f'/ficha/{self.entry.pk}/historico/', '/ficha/nova/drug/']:
