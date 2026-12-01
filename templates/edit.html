@@ -22,7 +22,7 @@ Editar ficha
 {% endfor %}
 </div>
 {% for title,fields in groups %}
-<details class="editor-section" 
+<details class="editor-section"
 {% if forloop.first %}
 open
 {% endif %}
@@ -39,7 +39,7 @@ open
 <h2>Apresentações comerciais</h2>
 <p>Cadastre cada apresentação separadamente. Para incluir mais, salve e abra a edição novamente.</p>{{ presentations.management_form }}{{ presentations.non_form_errors }}
 {% for product in presentations %}
-<details class="editor-section" 
+<details class="editor-section"
 {% if product.errors %}
 open
 {% endif %}

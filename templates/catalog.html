@@ -22,7 +22,7 @@
 <label>Conteúdo<select name="kind">
 <option value="">Todos</option>
 {% for value,label in kinds %}
-<option value="{{ value }}" 
+<option value="{{ value }}"
 {% if kind == value %}
 selected
 {% endif %}
@@ -33,7 +33,7 @@ selected
 <label>Espécie<select name="species">
 <option value="">Todas</option>
 {% for value,label in species_choices %}
-<option value="{{ value }}" 
+<option value="{{ value }}"
 {% if species == value %}
 selected
 {% endif %}
@@ -44,7 +44,7 @@ selected
 <label>Sistema<select name="system">
 <option value="">Todos</option>
 {% for value in systems %}
-<option 
+<option
 {% if system == value %}
 selected
 {% endif %}
@@ -55,7 +55,7 @@ selected
 <label>Revisão<select name="status">
 <option value="">Todos os estados</option>
 {% for value,label in statuses %}
-<option value="{{ value }}" 
+<option value="{{ value }}"
 {% if status == value %}
 selected
 {% endif %}
