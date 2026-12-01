@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}
+{{ entry.title }} · Estudos veterinários
+{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'catalog' %}?kind={{ entry.kind }}">Voltar à biblioteca</a>
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">{{ entry.get_kind_display }} · {{ entry.get_species_display }}</p>
+<h1>{{ entry.title }}</h1>
+<p>{{ entry.summary }}</p>
+</div>
+<a class="button" href="{% url 'edit' entry.pk %}">Editar ficha</a>
+</div>
+<div class="metadata-line">
+<span class="status">{{ entry.get_status_display }}</span>
+<span>Versão {{ entry.version }}</span>
+<span>Atualizada em {{ entry.updated_at|date:'d/m/Y' }}</span>
+<a href="{% url 'history' entry.pk %}">Histórico</a>
+</div>
+{% if entry.status != 'reviewed' %}
+<div class="notice">
+<strong>Informação não verificada</strong>
+<p>Esta versão aguarda revisão técnica. Os links permitem consultar a origem dos textos. Conteúdo educacional em elaboração.</p>
+</div>
+{% else %}
+<div class="notice">
+<strong>Revisão técnica registrada</strong>
+<p>{{ review.reviewer }} · {{ review.registration }} · {{ review.reviewed_on }}. {{ review.report }}</p>
+</div>
+{% endif %}
+<div class="reading-layout">
+<article>
+<nav class="contents" aria-label="Seções da ficha">
+{% for section in entry.sections %}
+<a href="#sec-{{ forloop.counter }}">{{ section.title }}</a>
+{% endfor %}
+{% if entry.kind == 'drug' %}
+<a href="#presentations">Apresentações comerciais</a>
+{% endif %}
+</nav>
+{% for section in entry.sections %}
+<section class="clinical-section" id="sec-{{ forloop.counter }}">
+<h2>{{ section.title }}</h2>
+{% if section.text %}
+<div class="prose">{{ section.text|linebreaksbr }}</div>
+{% if section.off_label %}
+<p class="status">Uso extrabula descrito nesta seção</p>
+{% endif %}
+<div class="source">
+<span>Fonte</span>
+{% if section.source_url %}
+<a href="{{ section.source_url }}" target="_blank" rel="noopener noreferrer">{{ section.source_title|default:'Consultar documento' }}</a>
+{% else %}
+<p>Fonte pendente de cadastro.</p>
+{% endif %}
+<p>{{ section.locator }} · Data da fonte {{ section.source_date|default:'não informada' }}.</p>
+<p>Classificação registrada {{ section.evidence_label }}. 
+{% if entry.status != 'reviewed' %}
+Revisão técnica pendente.
+{% endif %}
+</p>
+</div>
+{% else %}
+<p class="muted">Seção em elaboração. Informação não verificada.</p>
+{% endif %}
+</section>
+{% endfor %}
+{% if entry.kind == 'drug' %}
+<section class="clinical-section" id="presentations">
+<h2>Apresentações comerciais</h2>
+{% for product in products %}
+<details class="product" open>
+<summary>{{ product.title }}</summary>
+<dl>
+{% for key,value in product.rows %}
+{% if value %}
+<dt>{{ key }}</dt>
+<dd>{{ value }}</dd>
+{% endif %}
+{% endfor %}
+</dl>
+<p class="muted">Confira a composição e as vias desta apresentação na bula. Conferência documental e revisão técnica são registradas separadamente.</p>
+</details>
+{% empty %}
+<p class="muted">Nenhuma apresentação comercial conferida foi cadastrada.</p>
+{% endfor %}
+</section>
+{% endif %}
+<p>
+<a href="{% url 'review' entry.pk %}">Registrar revisão técnica realizada</a>
+</p>
+</article>
+<aside class="study-panel">
+<h2>Meu estudo</h2>
+<form method="post" action="{% url 'study' entry.pk %}">{% csrf_token %}{{ study_form.as_p }}<button class="primary full">Salvar meu estudo</button>
+</form>
+<p class="muted">Suas anotações ficam vinculadas à sua conta.</p>
+{% if related %}
+<h3>Mesmo tema</h3>
+{% for item in related %}
+<a class="related" href="{% url 'detail' item.pk %}">{{ item.title }}<span>{{ item.get_kind_display }}</span>
+</a>
+{% endfor %}
+{% endif %}
+</aside>
+</div>
+{% endblock %}

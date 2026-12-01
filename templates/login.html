@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}
+Entrar · Estudos veterinários
+{% endblock %}
+{% block content %}
+<div class="login-layout">
+<section class="login-intro">
+<p class="eyebrow">MEDICINA VETERINÁRIA</p>
+<h1>Um espaço para<br>construir conhecimento.</h1>
+<p>Sua biblioteca, suas referências e suas anotações, reunidas para acompanhar seus estudos.</p>
+<div class="login-foot">Cães e gatos<br>Atlas · Farmacologia · Sinais clínicos</div>
+</section>
+<section class="login-card">
+<p class="eyebrow">ACESSO PESSOAL</p>
+<h2>Bem-vinda de volta.</h2>
+<p>Entre com sua conta para continuar.</p>
+{% if limited %}
+<div class="notice" role="alert">Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.</div>
+{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}">
+<button class="primary full">Entrar no meu espaço</button>
+</form>
+<p class="muted">O acesso é reservado à conta criada na configuração da plataforma.</p>
+</section>
+</div>
+{% endblock %}

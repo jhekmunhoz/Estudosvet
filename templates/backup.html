@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="eyebrow">SEUS DADOS</p>
+<h1>Leve seu estudo com você.</h1>
+<p>Baixe uma cópia das suas fichas, fontes, versões, favoritos e anotações.</p>
+<section class="content-card narrow">
+<h2>Exportar biblioteca</h2>
+<p>O arquivo JSON preserva seus registros para restauração técnica. Guarde uma cópia em um local de sua confiança.</p>
+<a class="button primary" href="{% url 'export' %}">Baixar backup</a>
+<p class="muted">O arquivo contém suas anotações pessoais. Senhas e sessões de acesso ficam fora da exportação.</p>
+</section>
+<section class="narrow">
+<h2>Restaurar um backup</h2>
+<p>A restauração desta versão é feita pela administração da hospedagem, com o comando descrito nas instruções do projeto. O arquivo é validado antes da importação e fichas existentes são preservadas.</p>
+<h2>Acesso em vários dispositivos</h2>
+<p>Ao entrar na mesma conta pelo celular, tablet ou computador, você acessa os dados salvos no servidor. É necessária uma conexão com a internet.</p>
+</section>
+{% endblock %}

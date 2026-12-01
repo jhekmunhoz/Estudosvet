@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">{{ entry.get_kind_display }}</p>
+<h1>
+{% if is_new %}
+Nova ficha
+{% else %}
+Editar ficha
+{% endif %}
+</h1>
+<p>Registre a fonte junto de cada seção. Salvar uma alteração inicia uma nova versão.</p>
+</div>
+</div>
+<form method="post" class="editor" data-unsaved-warning>{% csrf_token %}{{ form.non_field_errors }}{{ form.version }}
+<div class="form-grid">
+{% for field in form %}
+{% if field.name == 'title' or field.name == 'species' or field.name == 'system' or field.name == 'tags' or field.name == 'summary' or field.name == 'status' %}
+<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+{% endif %}
+{% endfor %}
+</div>
+{% for title,fields in groups %}
+<details class="editor-section" 
+{% if forloop.first %}
+open
+{% endif %}
+>
+<summary>{{ title }}</summary>
+<div class="section-fields">
+{% for field in fields %}
+<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+{% endfor %}
+</div>
+</details>
+{% endfor %}
+{% if presentations %}
+<h2>Apresentações comerciais</h2>
+<p>Cadastre cada apresentação separadamente. Para incluir mais, salve e abra a edição novamente.</p>{{ presentations.management_form }}{{ presentations.non_form_errors }}
+{% for product in presentations %}
+<details class="editor-section" 
+{% if product.errors %}
+open
+{% endif %}
+>
+<summary>Apresentação {{ forloop.counter }}
+{% if product.initial.product %}
+ · {{ product.initial.product }}
+{% endif %}
+</summary>
+<div class="section-fields">{{ product.as_p }}</div>
+</details>
+{% endfor %}
+{% endif %}
+<div class="form-actions">
+<button class="primary">Salvar ficha</button>
+{% if not is_new %}
+<a href="{% url 'detail' entry.pk %}">Cancelar edição</a>
+{% else %}
+<a href="{% url 'catalog' %}?kind={{ entry.kind }}">Cancelar</a>
+{% endif %}
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}
+{{ title }} · Estudos veterinários
+{% endblock %}
+{% block content %}
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">BIBLIOTECA</p>
+<h1>{{ title }}</h1>
+<p>Conteúdo organizado, com fontes e histórico de revisão.</p>
+</div>
+{% if kind %}
+<a class="button primary" href="{% url 'new' kind %}">Nova ficha</a>
+{% endif %}
+</div>
+<form class="filters" action="{% url 'catalog' %}">
+{% if request.GET.favorites %}
+<input type="hidden" name="favorites" value="1">
+{% endif %}
+<label>Buscar<input name="q" value="{{ q }}" placeholder="Título, sinônimo ou tema">
+</label>
+<label>Conteúdo<select name="kind">
+<option value="">Todos</option>
+{% for value,label in kinds %}
+<option value="{{ value }}" 
+{% if kind == value %}
+selected
+{% endif %}
+>{{ label }}</option>
+{% endfor %}
+</select>
+</label>
+<label>Espécie<select name="species">
+<option value="">Todas</option>
+{% for value,label in species_choices %}
+<option value="{{ value }}" 
+{% if species == value %}
+selected
+{% endif %}
+>{{ label }}</option>
+{% endfor %}
+</select>
+</label>
+<label>Sistema<select name="system">
+<option value="">Todos</option>
+{% for value in systems %}
+<option 
+{% if system == value %}
+selected
+{% endif %}
+>{{ value }}</option>
+{% endfor %}
+</select>
+</label>
+<label>Revisão<select name="status">
+<option value="">Todos os estados</option>
+{% for value,label in statuses %}
+<option value="{{ value }}" 
+{% if status == value %}
+selected
+{% endif %}
+>{{ label }}</option>
+{% endfor %}
+</select>
+</label>
+<button class="primary">Filtrar</button>
+</form>
+<div class="section-heading">
+<p>{{ page.paginator.count }} ficha{{ page.paginator.count|pluralize:"s" }} · ordem alfabética</p>
+<a href="{% url 'catalog' %}
+{% if kind %}
+?kind={{ kind }}
+{% endif %}
+">Limpar filtros</a>
+</div>
+<div class="catalog-grid">
+{% for entry in page %}
+<article class="content-card">
+<div class="card-meta">
+<span>{{ entry.get_species_display }}</span>
+<span class="status">{{ entry.get_status_display }}</span>
+</div>
+<p class="eyebrow">{{ entry.system|default:entry.get_kind_display }}</p>
+<h2>
+<a href="{% url 'detail' entry.pk %}">{{ entry.title }}</a>
+</h2>
+<p>{{ entry.summary|default:'Ficha pronta para receber suas referências e conteúdos.'|truncatechars:200 }}</p>
+<a class="text-link" href="{% url 'detail' entry.pk %}">Estudar ficha</a>
+</article>
+{% empty %}
+<section class="empty">
+<h2>Nenhuma ficha encontrada</h2>
+<p>Experimente outro termo ou crie uma ficha para começar.</p>
+<a class="button" href="{% url 'new' 'disease' %}">Nova doença</a> <a class="button" href="{% url 'new' 'drug' %}">Novo fármaco</a>
+</section>
+{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="pagination" aria-label="Páginas">
+{% if page.has_previous %}
+<a href="?{{ params }}&page={{ page.previous_page_number }}">Anterior</a>
+{% endif %}
+<span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}
+<a href="?{{ params }}&page={{ page.next_page_number }}">Próxima</a>
+{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

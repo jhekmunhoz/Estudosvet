@@ -1,0 +1,98 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#20252b">
+  <title>
+{% block title %}
+Estudos veterinários
+{% endblock %}
+</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'app.js' %}" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+{% if user.is_authenticated %}
+<header class="mobile-header">
+<a href="{% url 'home' %}">Estudos veterinários</a>
+<button type="button" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+</header>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="{% url 'home' %}">
+<span class="brand-mark">ev</span>
+<span>Estudos<br>veterinários</span>
+</a>
+  <p class="nav-label">SEU ESPAÇO DE ESTUDO</p>
+  <nav aria-label="Navegação principal">
+    <a href="{% url 'home' %}" 
+{% if nav == 'home' %}
+aria-current="page"
+{% endif %}
+>Visão geral</a>
+    <a href="{% url 'catalog' %}?kind=disease" 
+{% if nav == 'disease' %}
+aria-current="page"
+{% endif %}
+>Atlas de doenças</a>
+    <a href="{% url 'catalog' %}?kind=drug" 
+{% if nav == 'drug' %}
+aria-current="page"
+{% endif %}
+>Bulário</a>
+    <a href="{% url 'catalog' %}?kind=sign" 
+{% if nav == 'sign' %}
+aria-current="page"
+{% endif %}
+>Sinais e síndromes</a>
+    <a href="{% url 'catalog' %}?favorites=1" 
+{% if nav == 'favorites' %}
+aria-current="page"
+{% endif %}
+>Meus favoritos</a>
+    <a href="{% url 'backup' %}" 
+{% if nav == 'backup' %}
+aria-current="page"
+{% endif %}
+>Backup e dados</a>
+  </nav>
+  <div class="sidebar-bottom">
+<p>Seu acesso pessoal</p>
+<a href="{% url 'password' %}">Alterar senha</a>
+<button type="button" id="theme-toggle">Alternar tema</button>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sair da conta</button>
+</form>
+</div>
+</aside>
+{% endif %}
+<div class="workspace 
+{% if not user.is_authenticated %}
+public
+{% endif %}
+">
+{% if user.is_authenticated %}
+<div class="topbar">
+<form action="{% url 'catalog' %}" role="search">
+<label class="sr-only" for="global-search">Buscar na biblioteca</label>
+<input id="global-search" name="q" placeholder="Buscar doença, fármaco ou sinal…" value="{{ q }}">
+<button>Buscar</button>
+</form>
+<span class="account">{{ user.username }}</span>
+</div>
+{% endif %}
+<main id="main">
+{% for message in messages %}
+<div class="notice success" role="status">{{ message }}</div>
+{% endfor %}
+  
+{% block content %}
+{% endblock %}
+</main>
+<footer>Uso educacional · Consulte as fontes e o estado de revisão de cada ficha.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'detail' entry.pk %}">Voltar à ficha</a>
+<h1>Histórico de versões</h1>
+<p>{{ entry.title }}</p>
+{% for revision in revisions %}
+<details class="editor-section">
+<summary>Versão {{ revision.version }} · {{ revision.created_at|date:'d/m/Y H:i' }}</summary>
+<div class="section-fields">
+<h2>{{ revision.snapshot.title }}</h2>
+<p>Estado registrado {{ revision.snapshot.status }} · Autor {{ revision.author.username }}</p>
+<p>{{ revision.snapshot.summary }}</p>
+{% if revision.review %}
+<h3>Revisão técnica</h3>
+<p>{{ revision.review.reviewer }} · {{ revision.review.registration }} · {{ revision.review.reviewed_on }}</p>
+<p>{{ revision.review.report }}</p>
+{% endif %}
+{% for section in revision.snapshot.sections %}
+<h3>{{ section.title }}</h3>
+<p>{{ section.text|default:'Seção em elaboração.'|linebreaksbr }}</p>
+{% if section.source_url %}
+<a href="{{ section.source_url }}" rel="noopener noreferrer" target="_blank">{{ section.source_title }}</a>
+<p>{{ section.locator }} · {{ section.source_date|default:'Data da fonte não informada' }}</p>
+{% endif %}
+{% endfor %}
+{% if revision.snapshot.presentations %}
+<h3>Apresentações registradas</h3>
+{% for product in revision.snapshot.presentations %}
+<p>{{ product.product }} · {{ product.composition }} · {{ product.routes }}</p>
+{% endfor %}
+{% endif %}
+</div>
+</details>
+{% endfor %}
+{% endblock %}

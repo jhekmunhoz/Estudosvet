@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: estudosvet
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: bash start.sh
+    healthCheckPath: /saude/
+    autoDeployTrigger: off
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: INITIAL_USERNAME
+        sync: false
+      - key: INITIAL_PASSWORD
+        sync: false

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+<div>
+<p class="eyebrow">SUA BIBLIOTECA PESSOAL</p>
+<h1>O próximo passo<br> do seu estudo.</h1>
+<p>Explore um tema, confira uma referência e registre o que aprendeu.</p>
+</div>
+<a class="button" href="{% url 'catalog' %}">Explorar biblioteca</a>
+</div>
+<div class="stats">
+<div>
+<strong>{{ total }}</strong>
+<span>fichas na biblioteca</span>
+</div>
+<div>
+<strong>{{ pending }}</strong>
+<span>aguardando validação técnica</span>
+</div>
+<div>
+<strong>{{ notes }}</strong>
+<span>fichas com suas anotações</span>
+</div>
+</div>
+<section class="feature-grid">
+<a class="feature" href="{% url 'catalog' %}?kind=disease">
+<span class="eyebrow">DOENÇAS E FISIOPATOLOGIA</span>
+<h2>Atlas de doenças</h2>
+<p>Conecte conceitos, manifestações clínicas e investigação diagnóstica.</p>
+<span class="text-link">Abrir Atlas</span>
+</a>
+<a class="feature" href="{% url 'catalog' %}?kind=drug">
+<span class="eyebrow">FARMACOLOGIA</span>
+<h2>Bulário</h2>
+<p>Organize princípios ativos, apresentações, fontes e precauções.</p>
+<span class="text-link">Abrir Bulário</span>
+</a>
+</section>
+<div class="two-columns">
+<section>
+<div class="section-heading">
+<h2>Atualizadas recentemente</h2>
+</div>
+{% for entry in recent %}
+{% include 'entry_row.html' %}
+{% empty %}
+<div class="empty">
+<p>Sua biblioteca está pronta para receber as primeiras fichas.</p>
+<a href="{% url 'new' 'disease' %}">Criar uma ficha de doença</a>
+</div>
+{% endfor %}
+</section>
+<section>
+<div class="section-heading">
+<h2>Para retomar</h2>
+<a href="{% url 'catalog' %}?favorites=1">Ver favoritos</a>
+</div>
+{% for entry in favorites %}
+{% include 'entry_row.html' %}
+{% empty %}
+<div class="empty">
+<h3>Guarde o que quer revisar.</h3>
+<p>Abra uma ficha e marque “Salvar nos favoritos”. Ela aparecerá aqui.</p>
+</div>
+{% endfor %}
+</section>
+</div>
+<section class="notice">
+<strong>Uma biblioteca em construção</strong>
+<p>Os textos iniciais são resumos de estudo com fontes identificadas. A revisão técnica ainda está pendente. Você pode complementar as fichas e registrar suas dúvidas.</p>
+</section>
+{% endblock %}

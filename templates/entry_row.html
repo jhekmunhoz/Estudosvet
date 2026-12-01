@@ -1,0 +1,7 @@
+<a class="entry-row" href="{% url 'detail' entry.pk %}">
+<div>
+<span class="metadata">{{ entry.get_kind_display }} · {{ entry.get_species_display }}</span>
+<h3>{{ entry.title }}</h3>
+</div>
+<span class="status">{{ entry.get_status_display }}</span>
+</a>
